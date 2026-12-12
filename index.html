@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- Google tag (Lamsa Naqia) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18600619811"></script>
+  <!-- Google tag: installation snippet issued by the Lamsa Google Ads account -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVQJZMT4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'AW-18600619811');
   </script>
+  <meta name="lamsa-tracking-revision" content="gtm-click-v3">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#075178">
@@ -304,47 +304,44 @@
 </script>
 
 <script>
-/* Lamsa Naqia: independent Google Ads click conversions. */
+/* Lamsa: one conversion per eligible click; native phone action preserved. */
 (function(){
-  const destinations = {
+  'use strict';
+  const labels = {
     call: 'AW-18600619811/FvsyCKSYj8sdEKPeu6VF',
     whatsapp: 'AW-18600619811/jB6gCKeYj8sdEKPeu6VF'
   };
-  document.addEventListener('click', function(event){
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
-        event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest && event.target.closest('a.track-call, a.track-wa');
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button !== 0) return;
+    const link = e.target.closest && e.target.closest('a.track-call, a.track-wa');
     if (!link) return;
-    const href = link.getAttribute('href') || '';
-    const isCall = link.classList.contains('track-call') && href.startsWith('tel:');
-    const isWhatsApp = link.classList.contains('track-wa') && href.startsWith('https://wa.me/');
-    if ((!isCall && !isWhatsApp) || typeof window.gtag !== 'function') return;
-    const sendTo = isCall ? destinations.call : destinations.whatsapp;
-    // Preserve the native tel: action and its user activation on mobile.
-    if (isCall) {
-      try { window.gtag('event', 'conversion', {send_to: sendTo}); } catch (_) {}
+    const url = link.getAttribute('href') || '';
+    const call = link.classList.contains('track-call') && /^tel:\+966575191815$/.test(url);
+    const wa = link.classList.contains('track-wa') && /^https:\/\/wa\.me\/966575191815(?:[/?#]|$)/.test(url);
+    if (!call && !wa) return;
+    if (typeof window.gtag !== 'function') return;
+    const params = {send_to: call ? labels.call : labels.whatsapp};
+    // Let the phone link open immediately, retaining the browser's user activation.
+    // Also preserve normal modified-click/new-tab behavior.
+    if (call || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || link.target === '_blank') {
+      try { window.gtag('event','conversion',params); } catch (_) {}
       return;
     }
-    // Give the tag a brief chance to dispatch before leaving the page.
-    // A timeout guarantees navigation even if the tag is blocked or slow.
-    event.preventDefault();
-    let navigated = false;
+    // On WhatsApp, wait briefly for dispatch, but never trap a visitor on the page.
+    e.preventDefault();
+    let done = false;
     let timer;
-    const proceed = function(){
-      if (navigated) return;
-      navigated = true;
+    function proceed(){
+      if(done) return;
+      done = true;
       clearTimeout(timer);
-      window.location.assign(href);
-    };
-    timer = setTimeout(proceed, 700);
-    try {
-      window.gtag('event', 'conversion', {
-        send_to: sendTo,
-        event_callback: proceed,
-        event_timeout: 700
-      });
-    } catch (_) { proceed(); }
-  });
+      window.location.assign(url);
+    }
+    timer = setTimeout(proceed, 1000);
+    params.event_callback = proceed;
+    params.event_timeout = 1000;
+    try { window.gtag('event','conversion',params); } catch (_) { proceed(); }
+  }, true);
 })();
 </script>
 
