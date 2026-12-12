@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
   <!-- Google tag (Lamsa Naqia) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVQJZMT4"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18600619811"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'AW-18600619811');
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -299,7 +300,51 @@
   if(city==='abha'){document.title='شركة تنظيف بابها | تنظيف منازل وشقق وفلل | لمسة نقية';title.textContent='شركة تنظيف بابها للمنازل والشقق والفلل';txt.innerHTML='لمسة نقية تقدم خدمات <strong>شركة تنظيف بابها</strong> للمنازل والشقق والفلل، مع تواصل مباشر لتحديد نوع العقار والخدمة المطلوبة داخل أبها.';}
   if(city==='khamis'||city==='khamis-mushait'){document.title='شركة تنظيف بخميس مشيط | تنظيف منازل وشقق وفلل | لمسة نقية';title.textContent='شركة تنظيف بخميس مشيط للمنازل والشقق والفلل';txt.innerHTML='لمسة نقية تقدم خدمات <strong>شركة تنظيف بخميس مشيط</strong> للمنازل والشقق والفلل، مع تواصل مباشر لتحديد نوع العقار والخدمة المطلوبة داخل خميس مشيط.';}
 
-  // Conversion click handlers will be installed after receiving the new action labels.
+})();
+</script>
+
+<script>
+/* Lamsa Naqia: independent Google Ads click conversions. */
+(function(){
+  const destinations = {
+    call: 'AW-18600619811/FvsyCKSYj8sdEKPeu6VF',
+    whatsapp: 'AW-18600619811/jB6gCKeYj8sdEKPeu6VF'
+  };
+  document.addEventListener('click', function(event){
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest && event.target.closest('a.track-call, a.track-wa');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const isCall = link.classList.contains('track-call') && href.startsWith('tel:');
+    const isWhatsApp = link.classList.contains('track-wa') && href.startsWith('https://wa.me/');
+    if ((!isCall && !isWhatsApp) || typeof window.gtag !== 'function') return;
+    const sendTo = isCall ? destinations.call : destinations.whatsapp;
+    // Preserve the native tel: action and its user activation on mobile.
+    if (isCall) {
+      try { window.gtag('event', 'conversion', {send_to: sendTo}); } catch (_) {}
+      return;
+    }
+    // Give the tag a brief chance to dispatch before leaving the page.
+    // A timeout guarantees navigation even if the tag is blocked or slow.
+    event.preventDefault();
+    let navigated = false;
+    let timer;
+    const proceed = function(){
+      if (navigated) return;
+      navigated = true;
+      clearTimeout(timer);
+      window.location.assign(href);
+    };
+    timer = setTimeout(proceed, 700);
+    try {
+      window.gtag('event', 'conversion', {
+        send_to: sendTo,
+        event_callback: proceed,
+        event_timeout: 700
+      });
+    } catch (_) { proceed(); }
+  });
 })();
 </script>
 
